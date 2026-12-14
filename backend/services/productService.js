@@ -264,6 +264,7 @@ const fetchAmazonProduct = async (
     productUrl
 ) => {
 
+
     console.log("\n========================================");
     console.log("FETCHING AMAZON PRODUCT");
     console.log("========================================");
@@ -414,6 +415,15 @@ const fetchAmazonProduct = async (
 
         const $ =
             cheerio.load(html);
+
+            
+
+
+
+
+
+      
+
 
 
         // ==================================================
@@ -1793,8 +1803,61 @@ const fetchMyntraProduct = async (productUrl) => {
         // 5. PARSE HTML
         // ==================================================
 
-        const $ =
-            cheerio.load(html);
+        
+const $ =
+    cheerio.load(html);
+
+// TEMPORARY AMAZON PRICE DEBUG
+console.log("\n========== AMAZON PRICE DEBUG ==========");
+
+// Inspect structured product data
+$('script[type="application/ld+json"]').each((i, element) => {
+    try {
+        const data = JSON.parse($(element).html());
+
+        const inspect = (item) => {
+            if (!item || typeof item !== "object") return;
+
+            if (Array.isArray(item)) {
+                item.forEach(inspect);
+                return;
+            }
+
+            if (item["@type"] === "Product" || item.offers) {
+                console.log("Structured product data:", {
+                    name: item.name,
+                    offers: item.offers
+                });
+            }
+
+            if (item["@graph"]) inspect(item["@graph"]);
+        };
+
+        inspect(data);
+    } catch (error) {
+        // Ignore invalid JSON-LD
+    }
+});
+
+// Inspect the first 30 Amazon price elements
+$(".a-price").each((index, element) => {
+    if (index >= 30) return;
+
+    const el = $(element);
+
+    console.log(`Price element ${index + 1}:`, {
+        text: el.text().trim(),
+        offscreen: el.find(".a-offscreen").first().text().trim(),
+        parentId: el.parent().attr("id"),
+        parentClass: el.parent().attr("class"),
+        elementClass: el.attr("class"),
+        ariaLabel: el.attr("aria-label"),
+        whole: el.find(".a-price-whole").first().text().trim(),
+        fraction: el.find(".a-price-fraction").first().text().trim()
+    });
+});
+
+console.log("========== END AMAZON PRICE DEBUG ==========\n");
 
 
         // ==================================================

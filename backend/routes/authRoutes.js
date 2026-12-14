@@ -5,7 +5,9 @@ const router = express.Router();
 
 const {
     registerUser,
-    loginUser
+    loginUser,
+    resetPassword,
+    forgotPassword
 } = require("../controllers/authController");
 
 router.get("/test", (req, res) => {
@@ -25,5 +27,8 @@ router.get("/profile", protect, (req, res) => {
 router.post("/register", registerUser);
 
 router.post("/login", loginUser);
+router.post("/forgot-password", forgotPassword);
+
+router.post("/reset-password/:token", resetPassword);
 
 module.exports = router;

@@ -6,6 +6,8 @@ import Dashboard from "./pages/Dashboard";
 import AddProduct from "./pages/AddProduct";
 import EditProduct from "./pages/EditProduct";
 import PriceHistory from "./pages/PriceHistory";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
@@ -80,6 +82,16 @@ function App() {
                 path="*"
                 element={<NotFound />}
             />
+
+            <Route
+    path="/forgot-password"
+    element={<ForgotPassword />}
+/>
+
+<Route
+    path="/reset-password/:token"
+    element={<ResetPassword />}
+/>
 
         </Routes>
 

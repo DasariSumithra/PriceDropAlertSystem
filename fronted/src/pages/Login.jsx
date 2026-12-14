@@ -307,6 +307,21 @@ function Login() {
 
                         </div>
 
+<div className="text-right -mt-2">
+    <Link
+        to="/forgot-password"
+        className="
+            text-sm
+            font-semibold
+            text-indigo-600
+            hover:text-indigo-700
+        "
+    >
+        Forgot Password?
+    </Link>
+</div>
+
+
 
                         <button
                             type="submit"
